@@ -14,7 +14,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.ChatFormatting;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -48,6 +48,12 @@ public class Veltium implements ClientModInitializer {
     private long lastStatsUpdate = 0;
     private static final long STATS_UPDATE_INTERVAL = 1000;
 
+    private static final int LINE_H = 10;
+    private static final int BACKGROUND_PADDING_X = 4;
+    private static final int BACKGROUND_PADDING_TOP = 3;
+    private static final int BACKGROUND_PADDING_BOTTOM = 3;
+    private static final int BACKGROUND_CORNER_CUT = 3;
+
     private static class ColoredText {
         final String text;
         final int color;
@@ -70,7 +76,8 @@ public class Veltium implements ClientModInitializer {
 
         configKeyMapping = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.optimizationmod.config",
-                GLFW.GLFW_KEY_I,
+                InputConstants.Type.KEYBOARD,
+                InputConstants.KEY_I,
                 KeyMapping.Category.MISC
         ));
 
@@ -268,11 +275,6 @@ public class Veltium implements ClientModInitializer {
 
         if (hudLines.isEmpty()) return;
 
-        final int LINE_H = 10;
-        final int BACKGROUND_PADDING_X = 5;
-        final int BACKGROUND_PADDING_TOP = 3;
-        final int BACKGROUND_PADDING_BOTTOM = 3;
-        final int BACKGROUND_CORNER_CUT = 2;
         int totalRawHeight = hudLines.size() * LINE_H;
 
         final int BOTTOM_CENTER_MARGIN = 39;
