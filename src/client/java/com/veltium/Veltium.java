@@ -6,7 +6,6 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -101,7 +100,7 @@ public class Veltium implements ClientModInitializer {
         System.out.println("Veltium, maybe it works");
     }
 
-    private void renderHud(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
+    private void renderHud(GuiGraphicsExtractor guiGraphics) {
         Minecraft client = Minecraft.getInstance();
 
         if (!config.modEnabled
